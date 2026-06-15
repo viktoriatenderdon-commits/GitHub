@@ -36,6 +36,11 @@ type Mapping = {
   y: number
 }
 
+type PlacementContext = {
+  entity: EntityKey
+  id: string
+} | null
+
 const entityConfig: Record<EntityKey, { endpoint: string; title: string; placeholderPrefix: string }> = {
   deal: { endpoint: 'deals', title: 'Сделка', placeholderPrefix: 'deal' },
   company: { endpoint: 'companies', title: 'Компания', placeholderPrefix: 'company' },
@@ -158,8 +163,30 @@ function downloadBlob(blob: Blob, filename: string) {
   saveAs(blob, filename)
 }
 
+function readPlacementContext(): PlacementContext {
+  const params = new URLSearchParams(window.location.search)
+  const placement = params.get('placement') || ''
+  const rawOptions = params.get('placement_options')
+  if (!rawOptions) return null
+
+  try {
+    const options = JSON.parse(rawOptions) as Record<string, unknown>
+    const id = valueToString(options.ID || options.id || options.ENTITY_ID || options.entityId)
+    if (!id) return null
+
+    if (placement.includes('CRM_DEAL')) return { entity: 'deal', id }
+    if (placement.includes('CRM_COMPANY')) return { entity: 'company', id }
+    if (placement.includes('CRM_CONTACT')) return { entity: 'contact', id }
+  } catch {
+    return null
+  }
+
+  return null
+}
+
 export default function App() {
   const editorRef = useRef<HTMLDivElement>(null)
+  const [placementContext] = useState<PlacementContext>(() => readPlacementContext())
   const [portal, setPortal] = useState('Битрикс24')
   const [authError, setAuthError] = useState('')
   const [activeEntity, setActiveEntity] = useState<EntityKey>('deal')
@@ -251,6 +278,12 @@ export default function App() {
 
     loadInitialData()
   }, [])
+
+  useEffect(() => {
+    if (!placementContext) return
+    if (selectedIds[placementContext.entity] === placementContext.id) return
+    selectRecord(placementContext.entity, placementContext.id)
+  }, [placementContext, records, selectedIds])
 
   useEffect(() => {
     const text = templateKind === 'excel' ? excelRows.flat().join('\n') : htmlToText(editorHtml) + editorHtml
