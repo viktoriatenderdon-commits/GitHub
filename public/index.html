@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Б24 Документы — Конструктор</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Конструктор документов Битрикс24</h1>
+        <p>Загружайте шаблоны, настраивайте маппинг полей CRM и генерируйте документы автоматически.</p>
+      </header>
+
+      <section class="card">
+        <h2>1. Авторизация</h2>
+        <p id="auth-status">Проверка сессии…</p>
+        <div class="row">
+          <button id="oauth-login-btn">Подключить авторизацию Bitrix24</button>
+          <button id="logout-btn" class="secondary">Выйти</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. Загрузка шаблона</h2>
+        <form id="upload-form" class="form-grid">
+          <label>
+            Название шаблона
+            <input type="text" name="name" placeholder="Договор поставки" />
+          </label>
+          <label>
+            Файл шаблона (.doc, .docx, .xls, .xlsx, .pdf)
+            <input type="file" name="template" accept=".doc,.docx,.xls,.xlsx,.pdf" required />
+          </label>
+          <button type="submit">Загрузить шаблон</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>3. Шаблоны и настройка полей</h2>
+        <div id="templates-list" class="list"></div>
+        <div id="template-editor" class="template-editor hidden">
+          <h3 id="editor-template-name"></h3>
+          <p>
+            Подсказка: вставляйте в шаблон поля в формате <code>{{deal.title}}</code>,
+            <code>{{company.title}}</code>, <code>{{client.name}}</code> и настраивайте источники ниже.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Поле шаблона</th>
+                  <th>Режим</th>
+                  <th>Источник (sourcePath)</th>
+                  <th>Значение по умолчанию</th>
+                </tr>
+              </thead>
+              <tbody id="mapping-table-body"></tbody>
+            </table>
+          </div>
+          <button id="save-mappings-btn">Сохранить настройки полей</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>4. Контекст CRM</h2>
+        <form id="context-form" class="form-grid">
+          <label>
+            ID сделки
+            <input type="text" name="dealId" placeholder="например 123" />
+          </label>
+          <label>
+            ID компании (опционально)
+            <input type="text" name="companyId" placeholder="например 11" />
+          </label>
+          <label>
+            ID клиента/контакта (опционально)
+            <input type="text" name="clientId" placeholder="например 54" />
+          </label>
+          <button type="submit">Показать данные CRM</button>
+        </form>
+        <pre id="crm-preview" class="pre"></pre>
+      </section>
+
+      <section class="card">
+        <h2>5. Генерация документа</h2>
+        <form id="generate-form" class="form-grid">
+          <label>
+            Выберите шаблон
+            <select id="generate-template-id" name="templateId" required></select>
+          </label>
+          <label>
+            ID сделки
+            <input type="text" name="dealId" />
+          </label>
+          <label>
+            ID компании
+            <input type="text" name="companyId" />
+          </label>
+          <label>
+            ID клиента/контакта
+            <input type="text" name="clientId" />
+          </label>
+          <button type="submit">Сгенерировать документ</button>
+        </form>
+        <div id="documents-list" class="list"></div>
+      </section>
+
+      <p id="global-message"></p>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

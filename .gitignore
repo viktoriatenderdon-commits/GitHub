@@ -16,3 +16,17 @@ _site/
 # counterproductive to check this file into the repository.
 # Details at https://github.com/github/pages-gem/issues/768
 Gemfile.lock
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Local environment
+.env
+
+# Runtime storage
+data/*.json
+uploads/*
+generated/*
+!uploads/.gitkeep
+!generated/.gitkeep
