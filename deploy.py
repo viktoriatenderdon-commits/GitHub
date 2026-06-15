@@ -253,7 +253,7 @@ def main():
         deploy(session=args.session)
     elif args.key:
         if args.key.startswith('vibe_app_'):
-            print("ОШИБКА: Используйте личный ключ (vibe_api_*), не ключ приложения (vibe_app_*)")
+            print("ОШИБКА: Используйте личный ключ (vibe_api_* или vibe_live_*), не ключ приложения (vibe_app_*)")
             print("Получите ключ: https://vibecode.bitrix24.tech/settings/keys")
             sys.exit(1)
         deploy(api_key=args.key)
