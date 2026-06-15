@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Б24 документы</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Bitrix24 VibeCode</p>
+        <h1>Конструктор документов</h1>
+      </div>
+      <div class="user-card" id="userCard">Проверяем авторизацию...</div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>Загрузить шаблон</h2>
+          <form id="uploadForm" class="upload-form">
+            <label>
+              Название
+              <input name="title" type="text" placeholder="Например: Договор поставки" />
+            </label>
+            <label class="file-drop">
+              <input name="template" type="file" accept=".doc,.docx,.xls,.xlsx,.csv,.pdf" required />
+              <span>DOC, DOCX, Excel, CSV или PDF</span>
+            </label>
+            <button type="submit">Загрузить</button>
+          </form>
+          <p class="hint">DOCX/XLSX/PDF/CSV будут преобразованы в редактируемый текст. DOC/XLS сохраняются как оригинал, а область редактирования можно заполнить вручную.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title-row">
+            <h2>Шаблоны</h2>
+            <button class="secondary small" id="refreshTemplates">Обновить</button>
+          </div>
+          <div class="template-list" id="templateList"></div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="empty-state" id="emptyState">
+          <h2>Начните с загрузки шаблона</h2>
+          <p>После загрузки можно вставлять поля CRM вида <code>{{deals.title}}</code>, редактировать текст и смотреть результат подстановки.</p>
+        </div>
+
+        <div class="editor-shell hidden" id="editorShell">
+          <section class="panel editor-panel">
+            <div class="editor-header">
+              <label>
+                Название шаблона
+                <input id="templateTitle" type="text" />
+              </label>
+              <div class="toolbar">
+                <button class="secondary" data-command="bold" type="button"><b>B</b></button>
+                <button class="secondary" data-command="italic" type="button"><i>I</i></button>
+                <button class="secondary" data-command="insertUnorderedList" type="button">Список</button>
+                <button class="secondary" id="saveTemplate" type="button">Сохранить</button>
+              </div>
+            </div>
+            <div id="editor" class="editor" contenteditable="true"></div>
+            <div class="warning-list" id="warningList"></div>
+          </section>
+
+          <section class="right-column">
+            <div class="panel">
+              <h2>Контекст CRM</h2>
+              <p class="hint">Если приложение открыто из карточки CRM, текущая сделка/компания/клиент подхватится автоматически.</p>
+              <div id="recordSelectors" class="record-selectors"></div>
+              <button class="secondary" id="loadPlacementContext" type="button">Загрузить текущую карточку</button>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title-row">
+                <h2>Поля для вставки</h2>
+                <button class="secondary small" id="reloadFields" type="button">Поля CRM</button>
+              </div>
+              <div id="fieldTabs" class="tabs"></div>
+              <input id="fieldFilter" class="field-filter" type="search" placeholder="Найти поле..." />
+              <div id="fieldList" class="field-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title-row">
+                <h2>Привязки</h2>
+                <button class="secondary small" id="scanPlaceholders" type="button">Найти</button>
+              </div>
+              <div id="mappingList" class="mapping-list"></div>
+            </div>
+          </section>
+
+          <section class="panel preview-panel">
+            <div class="panel-title-row">
+              <h2>Предпросмотр</h2>
+              <div class="toolbar">
+                <button class="secondary" id="renderPreview" type="button">Обновить</button>
+                <button class="secondary" id="downloadHtml" type="button">Скачать HTML</button>
+                <button class="secondary" id="printPreview" type="button">Печать/PDF</button>
+              </div>
+            </div>
+            <div id="preview" class="preview"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

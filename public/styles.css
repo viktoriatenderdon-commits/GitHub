@@ -1,0 +1,417 @@
+:root {
+  color-scheme: light;
+  --bg: #eef3f8;
+  --surface: #ffffff;
+  --surface-soft: #f8fbff;
+  --text: #122033;
+  --muted: #61738a;
+  --border: #d8e2ef;
+  --primary: #1f7ae0;
+  --primary-dark: #155eb0;
+  --danger: #c93535;
+  --success: #22845b;
+  --shadow: 0 14px 40px rgba(30, 74, 118, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 11px 16px;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
+button.secondary {
+  background: #e8f1fd;
+  color: var(--primary-dark);
+}
+
+button.secondary:hover {
+  background: #d9eafd;
+}
+
+button.small {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+code {
+  border-radius: 6px;
+  background: #e9eef6;
+  padding: 2px 6px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  padding: 10px 12px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 28px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 42px);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.user-card {
+  max-width: 360px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--muted);
+  padding: 12px 16px;
+  text-align: right;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(270px, 340px) 1fr;
+  gap: 18px;
+  padding: 0 24px 24px;
+}
+
+.sidebar,
+.right-column {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.workspace {
+  min-width: 0;
+}
+
+.panel,
+.empty-state {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.panel h2,
+.empty-state h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.panel-title-row,
+.editor-header,
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toolbar {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.hint {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.upload-form {
+  display: grid;
+  gap: 12px;
+}
+
+.file-drop {
+  border: 1px dashed #9cb8d7;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  padding: 14px;
+}
+
+.file-drop input {
+  border: 0;
+  padding: 0;
+}
+
+.template-list,
+.field-list,
+.mapping-list,
+.record-selectors {
+  display: grid;
+  gap: 10px;
+}
+
+.template-card,
+.field-card,
+.mapping-card,
+.record-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  padding: 12px;
+}
+
+.template-card {
+  cursor: pointer;
+}
+
+.template-card.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(31, 122, 224, 0.12);
+}
+
+.template-card h3,
+.field-card h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.template-card p,
+.field-card p,
+.mapping-card p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.editor-shell {
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) minmax(280px, 360px);
+  gap: 16px;
+}
+
+.editor-panel,
+.preview-panel {
+  min-width: 0;
+}
+
+.preview-panel {
+  grid-column: 1 / -1;
+}
+
+.editor-header {
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.editor {
+  min-height: 520px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  line-height: 1.6;
+  padding: 22px;
+}
+
+.editor:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(31, 122, 224, 0.1);
+}
+
+.preview {
+  min-height: 260px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  line-height: 1.6;
+  padding: 22px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tab {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 7px 12px;
+}
+
+.tab.active {
+  border-color: var(--primary);
+  background: #e8f1fd;
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.field-filter {
+  margin-bottom: 10px;
+}
+
+.field-list {
+  max-height: 430px;
+  overflow: auto;
+}
+
+.field-card button {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.mapping-card {
+  display: grid;
+  gap: 8px;
+}
+
+.mapping-card code {
+  display: inline-block;
+  width: fit-content;
+}
+
+.warning-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.warning {
+  border-radius: 10px;
+  background: #fff6df;
+  color: #765100;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  max-width: 420px;
+  border-radius: 14px;
+  background: #14233a;
+  color: #fff;
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  z-index: 20;
+}
+
+.toast.error {
+  background: var(--danger);
+}
+
+.toast.success {
+  background: var(--success);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 1100px) {
+  .layout,
+  .editor-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .user-card {
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .app-header,
+  .sidebar,
+  .editor-panel,
+  .right-column,
+  .panel-title-row {
+    display: none !important;
+  }
+
+  .layout,
+  .editor-shell,
+  .preview-panel {
+    display: block;
+    padding: 0;
+  }
+
+  .panel,
+  .preview {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+}
