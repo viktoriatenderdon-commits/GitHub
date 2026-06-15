@@ -15,37 +15,55 @@ export const ENTITY_LABELS = {
 const fieldsCache = new Map(); // `${portal}:${entity}` -> { ts, fields }
 const FIELDS_TTL = 10 * 60 * 1000;
 
-// Curated fallback field list per entity (B24 standard names), used when the
-// /fields call is unavailable. Dynamic /fields is preferred at runtime.
+// The Vibe entity API uses camelCase field names (title, amount, companyId…).
+// Curated fallback list (camelCase) used only when /fields is unavailable.
 const FALLBACK_FIELDS = {
   deal: [
-    ['TITLE', 'Название сделки'],
-    ['OPPORTUNITY', 'Сумма'],
-    ['CURRENCY_ID', 'Валюта'],
-    ['STAGE_ID', 'Стадия'],
-    ['BEGINDATE', 'Дата начала'],
-    ['CLOSEDATE', 'Дата завершения'],
-    ['COMMENTS', 'Комментарий'],
-    ['ID', 'ID'],
+    ['title', 'Название сделки'],
+    ['amount', 'Сумма'],
+    ['currency', 'Валюта'],
+    ['stageId', 'Стадия'],
+    ['begindate', 'Дата начала'],
+    ['closedAt', 'Дата завершения'],
+    ['comments', 'Комментарий'],
+    ['id', 'ID'],
   ],
   company: [
-    ['TITLE', 'Название компании'],
-    ['PHONE', 'Телефон'],
-    ['EMAIL', 'E-mail'],
-    ['ADDRESS', 'Адрес'],
-    ['INDUSTRY', 'Сфера деятельности'],
-    ['ID', 'ID'],
+    ['title', 'Название компании'],
+    ['id', 'ID'],
   ],
   contact: [
-    ['NAME', 'Имя'],
-    ['LAST_NAME', 'Фамилия'],
-    ['SECOND_NAME', 'Отчество'],
-    ['PHONE', 'Телефон'],
-    ['EMAIL', 'E-mail'],
-    ['POST', 'Должность'],
-    ['ID', 'ID'],
+    ['name', 'Имя'],
+    ['lastName', 'Фамилия'],
+    ['secondName', 'Отчество'],
+    ['post', 'Должность'],
+    ['id', 'ID'],
   ],
 };
+
+// Human labels for common camelCase base fields that lack a label in /fields.
+const BASE_LABELS = {
+  id: 'ID',
+  title: 'Название',
+  amount: 'Сумма',
+  currency: 'Валюта',
+  stageId: 'Стадия',
+  categoryId: 'Направление',
+  comments: 'Комментарий',
+  begindate: 'Дата начала',
+  closedAt: 'Дата завершения',
+  createdAt: 'Дата создания',
+  name: 'Имя',
+  lastName: 'Фамилия',
+  secondName: 'Отчество',
+  post: 'Должность',
+  companyId: 'ID компании',
+  contactId: 'ID контакта',
+  assignedById: 'Ответственный',
+};
+
+// Field types that do not stringify cleanly into a document — hide from palette.
+const SKIP_TYPES = new Set(['file', 'address', 'location']);
 
 export async function getEntityFields(bearer, entity, portal = '') {
   const path = ENTITY_PATHS[entity];
@@ -57,17 +75,26 @@ export async function getEntityFields(bearer, entity, portal = '') {
   let fields = [];
   try {
     const { ok, json } = await vibeFetch(bearer, `${path}/fields`);
-    const raw = ok ? json.data || json.fields || json : null;
+    // Entity API shape: { data: { fields: {...}, relations, products } }.
+    const raw = ok ? json.data?.fields || json.fields || json.data || json : null;
     if (raw && typeof raw === 'object') {
       fields = Object.entries(raw)
-        .filter(([, def]) => def && typeof def === 'object')
+        .filter(([, def]) => def && typeof def === 'object' && 'type' in def)
+        .filter(([, def]) => !SKIP_TYPES.has(def.type) && !/^rest_/.test(def.type))
         .map(([name, def]) => ({
           name,
-          label: def.title || def.formLabel || def.listLabel || def.label || name,
+          label: def.label || def.title || def.formLabel || BASE_LABELS[name] || name,
           type: def.type || 'string',
         }))
-        // keep meaningful primitive-ish fields, drop heavy/internal ones
-        .filter((f) => !/^UTM_|^PARENT_ID_/.test(f.name));
+        .filter((f) => !/^utm/i.test(f.name));
+      // Stable order: known base fields first, then the rest alphabetically by label.
+      const baseOrder = Object.keys(BASE_LABELS);
+      fields.sort((a, b) => {
+        const ai = baseOrder.indexOf(a.name);
+        const bi = baseOrder.indexOf(b.name);
+        if (ai !== -1 || bi !== -1) return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+        return a.label.localeCompare(b.label, 'ru');
+      });
     }
   } catch (err) {
     console.error('[crm] fields fetch failed:', entity, err.message);

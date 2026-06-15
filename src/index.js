@@ -60,19 +60,25 @@ app.get('/api/entities/:entity/search', async (req, res) => {
   const q = (req.query.q || '').toString().trim();
   const bearer = req.identity?.bearer;
   try {
-    const titleField = entity === 'contact' ? 'NAME' : 'TITLE';
-    const select = entity === 'contact' ? 'id,NAME,LAST_NAME' : 'id,TITLE';
+    const select = entity === 'contact' ? 'id,name,lastName' : 'id,title';
     let query = `${p}?limit=20&select=${select}`;
-    if (q) query += `&filter[%25${titleField}]=${encodeURIComponent(q)}`;
+    if (q) {
+      if (/^\d+$/.test(q)) {
+        query += `&filter[id]=${encodeURIComponent(q)}`;
+      } else {
+        const titleField = entity === 'contact' ? 'name' : 'title';
+        query += `&filter[%25${titleField}]=${encodeURIComponent(q)}`;
+      }
+    }
     const { ok, json } = await vibeFetch(bearer, query);
     if (!ok) return res.json({ items: [] });
     const items = (json.data || json.items || []).map((it) => {
       const id = it.id || it.ID;
       let title;
       if (entity === 'contact') {
-        title = [it.NAME || it.name, it.LAST_NAME || it.lastName].filter(Boolean).join(' ') || `Контакт #${id}`;
+        title = [it.name || it.NAME, it.lastName || it.LAST_NAME].filter(Boolean).join(' ') || `Контакт #${id}`;
       } else {
-        title = it.TITLE || it.title || `#${id}`;
+        title = it.title || it.TITLE || `#${id}`;
       }
       return { id, title };
     });
