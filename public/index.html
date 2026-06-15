@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конструктор документов — Битрикс24</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="loading" class="loading">
+      <p>Загрузка приложения...</p>
+    </div>
+    <div id="error" class="error-box" style="display:none"></div>
+
+    <div id="main" style="display:none">
+      <header class="header">
+        <div>
+          <h1>Конструктор документов</h1>
+          <div class="subtitle">Шаблоны doc, docx, xlsx, pdf с полями из CRM</div>
+        </div>
+        <div class="user-badge" id="userBadge"></div>
+      </header>
+
+      <div id="contextBanner" class="context-banner hidden">
+        <span>📋</span>
+        <span id="contextText"></span>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="templates">Шаблоны</button>
+        <button class="tab" data-tab="mapping">Настройка полей</button>
+        <button class="tab" data-tab="generate">Генерация</button>
+      </nav>
+
+      <section id="panel-templates" class="panel active">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Загрузить шаблон</h2>
+            <form id="uploadForm">
+              <div class="form-group">
+                <label>Название шаблона</label>
+                <input type="text" id="templateName" placeholder="Договор поставки" required />
+              </div>
+              <div class="form-group">
+                <label>Описание</label>
+                <textarea id="templateDesc" placeholder="Краткое описание шаблона"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Файл (doc, docx, xls, xlsx, pdf)</label>
+                <input type="file" id="templateFile" accept=".doc,.docx,.xls,.xlsx,.pdf" required />
+              </div>
+              <p class="help-text">
+                Используйте плейсхолдеры в документе: <code>{{deal.title}}</code>, <code>{{contact.name}}</code>, <code>{{company.title}}</code>
+              </p>
+              <button type="submit" class="btn btn-primary" style="margin-top:12px">Загрузить шаблон</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2>Мои шаблоны</h2>
+            <div id="templateList" class="template-list">
+              <div class="empty-state">Нет загруженных шаблонов</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-mapping" class="panel">
+        <div class="card">
+          <h2>Настройка полей шаблона</h2>
+          <p class="help-text" style="margin-bottom:16px">
+            Привяжите плейсхолдеры документа к полям карточек сделки, контакта и компании.
+            Включите «Авто» для автоматической подстановки из CRM.
+          </p>
+          <div id="mappingContent">
+            <div class="empty-state">Выберите шаблон на вкладке «Шаблоны»</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-generate" class="panel">
+        <div class="card">
+          <h2>Генерация документа</h2>
+          <div id="generateContent">
+            <div class="empty-state">Выберите шаблон для генерации</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
