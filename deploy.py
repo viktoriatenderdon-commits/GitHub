@@ -29,7 +29,7 @@ import threading
 APP_ID = "814fe3fa-f8eb-415f-a790-4d3a83f5bdf5"
 APP_KEY = "vibe_app_local_6a2fa6d7ac64d5_33983338_hZzNJ5m332AHZjpIfv0wucHoscfA3u6Sh8S0K5IjmCI6oWSWGv_d63016"
 API_BASE = "https://vibecode.bitrix24.tech"
-SOURCE_VERSION_ID = "v7"  # Sources already uploaded (latest)
+SOURCE_VERSION_ID = "v8"  # Sources already uploaded (latest)
 
 def api(method, path, data=None, api_key=None, session=None, timeout=60):
     url = f"{API_BASE}{path}"
