@@ -1,0 +1,24 @@
+{
+  "name": "b24-doc-constructor-server",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.2",
+    "better-sqlite3": "^9.6.0",
+    "cors": "^2.8.5",
+    "docxtemplater": "^3.49.0",
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "mammoth": "^1.8.0",
+    "multer": "^1.4.5-lts.1",
+    "node-cache": "^5.1.2",
+    "pdf-lib": "^1.17.1",
+    "pizzip": "^3.1.7",
+    "uuid": "^10.0.0"
+  }
+}
